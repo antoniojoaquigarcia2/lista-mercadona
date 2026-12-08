@@ -108,22 +108,14 @@ export default function App() {
             precio: p.price_instructions?.unit_price
               ? parseFloat(p.price_instructions.unit_price)
               : 0,
-            formato: p.packaging || '',
-            imagen: p.thumbnail || '',
-            pasillo: detectarPasillo(
-              p.display_name,
-              p.categories?.[0]?.name || ''
-            ),
-          }));
-          setResultadosMercadona(lista);
-        }
-      } catch (err) {
-        // Si Mercadona bloquea la petición directa desde navegador, el usuario puede añadir manualmente
-        setResultadosMercadona([]);
-      } finally {
-        setBuscando(false);
-      }
-    }, 350);
+              const lista = (data.results || []).slice(0, 12).map((p) => ({
+                idMercadona: p.id,
+                nombre: p.name || p.display_name || '',
+                precio: p.price ? parseFloat(p.price) : 0,
+                formato: p.format || p.packaging || '',
+                imagen: p.image || p.thumbnail || '',
+                pasillo: detectarPasillo(p.name || p.display_name || '', ''),
+              }));    }, 350);
 
     return () => clearTimeout(timer);
   }, [busqueda]);
