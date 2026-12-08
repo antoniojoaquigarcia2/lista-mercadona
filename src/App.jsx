@@ -100,22 +100,24 @@ export default function App() {
         const res = await fetch(
           `/api/mercadona?q=${encodeURIComponent(busqueda.trim())}`
         );
-                if (res.ok) {
+        if (res.ok) {
           const data = await res.json();
-          const lista = (data.results || []).slice(0, 8).map((p) => ({
+          const lista = (data.results || []).slice(0, 12).map((p) => ({
             idMercadona: p.id,
-            nombre: p.display_name,
-            precio: p.price_instructions?.unit_price
-              ? parseFloat(p.price_instructions.unit_price)
-              : 0,
-              const lista = (data.results || []).slice(0, 12).map((p) => ({
-                idMercadona: p.id,
-                nombre: p.name || p.display_name || '',
-                precio: p.price ? parseFloat(p.price) : 0,
-                formato: p.format || p.packaging || '',
-                imagen: p.image || p.thumbnail || '',
-                pasillo: detectarPasillo(p.name || p.display_name || '', ''),
-              }));    }, 350);
+            nombre: p.name || p.display_name || '',
+            precio: p.price ? parseFloat(p.price) : 0,
+            formato: p.format || p.packaging || '',
+            imagen: p.image || p.thumbnail || '',
+            pasillo: detectarPasillo(p.name || p.display_name || '', ''),
+          }));
+          setResultadosMercadona(lista);
+        }
+      } catch (err) {
+        setResultadosMercadona([]);
+      } finally {
+        setBuscando(false);
+      }
+    }, 350);
 
     return () => clearTimeout(timer);
   }, [busqueda]);
