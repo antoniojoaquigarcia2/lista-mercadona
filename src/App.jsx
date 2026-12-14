@@ -24,41 +24,54 @@ import {
 
 // Cambia este PIN por el número de 4 cifras que queráis usar vosotros dos
 const PIN_SECRETO = '1234';
-const CODIGO_POSTAL = '30120';
 
 const PASILLOS = [
-  'Fruta y Verdura',
-  'Carnicería y Pescadería',
-  'Lácteos y Huevos',
-  'Panadería y Desayuno',
-  'Despensa y Conservas',
-  'Bebidas',
+  'Droguería',
+  'Galletas',
+  'Pan',
+  'Chocolate y café',
+  'Perfumería',
+  'Leches y yogures',
+  'Pizzas',
+  'Cerveza y refrescos',
+  'Lácteos',
+  'Fiambre y patatillas',
+  'Carne y pasta',
   'Congelados',
-  'Limpieza y Hogar',
-  'Perfumería e Higiene',
+  'Fruta y verdura',
   'Otros',
 ];
 
-function detectarPasillo(nombre = '', categoriaMercadona = '') {
-  const texto = `${nombre} ${categoriaMercadona}`.toLowerCase();
-  if (/fruta|verdura|ensalada|plátano|manzana|tomate|patata|cebolla|ajo|lechuga|zanahoria|aguacate/.test(texto))
-    return 'Fruta y Verdura';
-  if (/carne|pollo|cerdo|ternera|pavo|pescado|salmón|merluza|atún fresco|hamburguesa|jamón|lomo/.test(texto))
-    return 'Carnicería y Pescadería';
-  if (/leche|yogur|queso|mantequilla|huevo|nata|kéfir|batido/.test(texto))
-    return 'Lácteos y Huevos';
-  if (/pan|galleta|cereal|café|cacao|magdalena|tostada|mermelada|miel|bollería/.test(texto))
-    return 'Panadería y Desayuno';
-  if (/agua|zumo|refresco|cerveza|vino|cola|gaseosa|tónica/.test(texto))
-    return 'Bebidas';
-  if (/congelad|helado|hielo|pizza congelada|croqueta/.test(texto))
+function detectarPasillo(nombre = '') {
+  const texto = nombre.toLowerCase();
+
+  if (/lejía|detergente|suavizante|lavavajillas|papel higiénico|servilleta|bolsa basura|fregasuelos|limpia|estropajo|bayeta|ambientador|insecticida|papel cocina/.test(texto))
+    return 'Droguería';
+  if (/galleta|barquillo|napolitana|palmera|rosquilla|magdalena|sobao|bizcocho|cereal|avena|muesli|copos/.test(texto))
+    return 'Galletas';
+  if (/^pan\b|pan de molde|barra|baguette|picos|regañás|tostada|biscote|pulguita|chapata|bollo/.test(texto))
+    return 'Pan';
+  if (/chocolate|café|cacao|cola cao|nesquik|bombón|crema cacao|nocilla|infusión|té\b/.test(texto))
+    return 'Chocolate y café';
+  if (/champú|gel\b|pasta de dientes|cepillo dientes|desodorante|crema|jabón|pañal|compresa|tampón|colonia|perfume|maquinilla|cuchilla|toallita/.test(texto))
+    return 'Perfumería';
+  if (/leche|yogur|kéfir|actimel|batido|bebida de avena|bebida de soja|bebida de almendra|natillas|flan|arroz con leche|cuajada/.test(texto))
+    return 'Leches y yogures';
+  if (/pizza|masa pizza|focaccia/.test(texto))
+    return 'Pizzas';
+  if (/cerveza|refresco|cola|fanta|naranja|limón|tónica|gaseosa|aquarius|nestea|agua|zumo|vino|sidra|tinto de verano/.test(texto))
+    return 'Cerveza y refrescos';
+  if (/queso|mantequilla|margarina|nata|requesón|mascarpone|mozzarella|cheddar|rallado/.test(texto))
+    return 'Lácteos';
+  if (/jamón|pavo|mortadela|chorizo|salchichón|fuet|lomo embuchado|patatas fritas|patatillas|nachos|snacks|frutos secos|cacahuete|pipas|aceituna|palomitas/.test(texto))
+    return 'Fiambre y patatillas';
+  if (/carne|pollo|cerdo|ternera|solomillo|filete|hamburguesa|albóndiga|salchicha|picada|pasta|macarrón|espagueti|tallarín|fideo|lasaña|canelón|arroz|tomate frito|aceite/.test(texto))
+    return 'Carne y pasta';
+  if (/congelad|helado|hielo|croqueta|empanadilla|nugget|pescado congelado|verdura congelada|patatas congeladas|san jacobo/.test(texto))
     return 'Congelados';
-  if (/lejía|detergente|suavizante|lavavajillas|papel higiénico|servilleta|bolsa basura|fregasuelos|limpia/.test(texto))
-    return 'Limpieza y Hogar';
-  if (/champú|gel|pasta de dientes|desodorante|crema|jabón manos|pañal|compresa/.test(texto))
-    return 'Perfumería e Higiene';
-  if (/arroz|pasta|macarrón|espagueti|aceite|sal|azúcar|harina|lenteja|garbanzo|tomate frito|conserva|atún/.test(texto))
-    return 'Despensa y Conservas';
+  if (/fruta|verdura|ensalada|plátano|manzana|tomate|patata|cebolla|ajo|lechuga|zanahoria|aguacate|naranja|mandarina|fresa|uva|pera|melón|sandía|calabacín|pimiento|pepino|brócoli/.test(texto))
+    return 'Fruta y verdura';
+
   return 'Otros';
 }
 
@@ -73,7 +86,7 @@ export default function App() {
   const [busqueda, setBusqueda] = useState('');
   const [resultadosMercadona, setResultadosMercadona] = useState([]);
   const [buscando, setBuscando] = useState(false);
-  const [pasilloManual, setPasilloManual] = useState('Otros');
+  const [pasilloManual, setPasilloManual] = useState('Droguería');
   const [modoCompra, setModoCompra] = useState(false);
 
   // Sincronización en tiempo real con Firebase
@@ -87,7 +100,7 @@ export default function App() {
     return () => unsub();
   }, [autorizado]);
 
-  // Buscador en tiempo real contra Mercadona (CP 30120)
+  // Buscador completo en catálogo de Mercadona
   useEffect(() => {
     if (!busqueda || busqueda.trim().length < 2) {
       setResultadosMercadona([]);
@@ -102,13 +115,13 @@ export default function App() {
         );
         if (res.ok) {
           const data = await res.json();
-          const lista = (data.results || []).slice(0, 12).map((p) => ({
+          const lista = (data.results || []).map((p) => ({
             idMercadona: p.id,
             nombre: p.name || p.display_name || '',
             precio: p.price ? parseFloat(p.price) : 0,
             formato: p.format || p.packaging || '',
             imagen: p.image || p.thumbnail || '',
-            pasillo: detectarPasillo(p.name || p.display_name || '', ''),
+            pasillo: detectarPasillo(p.name || p.display_name || ''),
           }));
           setResultadosMercadona(lista);
         }
@@ -117,7 +130,7 @@ export default function App() {
       } finally {
         setBuscando(false);
       }
-    }, 350);
+    }, 300);
 
     return () => clearTimeout(timer);
   }, [busqueda]);
@@ -211,7 +224,7 @@ export default function App() {
       <header style={estilos.header}>
         <div>
           <h1 style={{ margin: 0, fontSize: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Store size={22} /> Mercadona {CODIGO_POSTAL}
+            <Store size={22} /> Lista Mercadona
           </h1>
           <span style={{ fontSize: 12, opacity: 0.9 }}>
             Faltan {pendientes.length} · Est. {totalPendiente.toFixed(2)} € (Total: {totalEstimado.toFixed(2)} €)
@@ -231,7 +244,7 @@ export default function App() {
         </button>
       </header>
 
-      {/* Buscador (se oculta en modo "Estoy de compras") */}
+      {/* Buscador */}
       {!modoCompra && (
         <div style={estilos.cajaBusqueda}>
           <div style={estilos.barraInput}>
@@ -240,7 +253,7 @@ export default function App() {
               type="text"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar producto en Mercadona o escribir..."
+              placeholder="Buscar producto en Mercadona (ej. avena, leche)..."
               style={estilos.inputBusqueda}
             />
           </div>
@@ -249,34 +262,36 @@ export default function App() {
             <div style={estilos.desplegable}>
               {buscando && (
                 <div style={{ padding: 12, fontSize: 13, color: '#64748b' }}>
-                  Buscando en Mercadona ({CODIGO_POSTAL})...
+                  Buscando en todo el catálogo de Mercadona...
                 </div>
               )}
 
-              {resultadosMercadona.map((prod) => (
-                <div
-                  key={prod.idMercadona}
-                  onClick={() => anadirProducto(prod)}
-                  style={estilos.itemResultado}
-                >
-                  {prod.imagen ? (
-                    <img src={prod.imagen} alt="" style={estilos.miniatura} />
-                  ) : (
-                    <div style={estilos.miniaturaVacia}>🛒</div>
-                  )}
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>{prod.nombre}</div>
-                    <div style={{ fontSize: 12, color: '#64748b' }}>
-                      {prod.pasillo} {prod.formato ? `· ${prod.formato}` : ''}
+              <div style={estilos.listaResultadosScroll}>
+                {resultadosMercadona.map((prod) => (
+                  <div
+                    key={prod.idMercadona}
+                    onClick={() => anadirProducto(prod)}
+                    style={estilos.itemResultado}
+                  >
+                    {prod.imagen ? (
+                      <img src={prod.imagen} alt="" style={estilos.miniatura} />
+                    ) : (
+                      <div style={estilos.miniaturaVacia}>🛒</div>
+                    )}
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{prod.nombre}</div>
+                      <div style={{ fontSize: 12, color: '#64748b' }}>
+                        {prod.pasillo} {prod.formato ? `· ${prod.formato}` : ''}
+                      </div>
+                    </div>
+                    <div style={{ fontWeight: 700, color: '#009e49', fontSize: 14 }}>
+                      {prod.precio > 0 ? `${prod.precio.toFixed(2)} €` : '+'}
                     </div>
                   </div>
-                  <div style={{ fontWeight: 700, color: '#009e49', fontSize: 14 }}>
-                    {prod.precio > 0 ? `${prod.precio.toFixed(2)} €` : '+'}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
 
-              {/* Opción para añadir manualmente si no aparece o no carga */}
+              {/* Opción para añadir manualmente eligiendo pasillo */}
               <div style={estilos.anadirManual}>
                 <select
                   value={pasilloManual}
@@ -466,6 +481,10 @@ const estilos = {
     borderRadius: 12,
     border: '1px solid #e2e8f0',
     overflow: 'hidden',
+  },
+  listaResultadosScroll: {
+    maxHeight: 340,
+    overflowY: 'auto',
   },
   itemResultado: {
     display: 'flex',
